@@ -1,0 +1,355 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjabi Dhol Vadodara | Premier Wedding & Event Entertainment</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display for festive headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royalRed: {
+              DEFAULT: '#B91C1C',
+              dark: '#8B0F0F',
+              light: '#DC2626',
+            },
+            marigold: {
+              DEFAULT: '#F59E0B',
+              light: '#FBBF24',
+              soft: '#FEF3C7',
+            },
+            deepNavy: {
+              DEFAULT: '#0F172A',
+              light: '#1E293B',
+              accent: '#1E3A8A',
+            },
+            festiveCream: '#FFFBEB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle festive border pattern inspired by the visiting card */
+    .festive-border {
+      background-image: linear-gradient(90deg, #F59E0B 50%, transparent 50%);
+      background-size: 16px 4px;
+      background-repeat: repeat-x;
+    }
+    .page-view {
+      animation: fadeSlideIn 0.35s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFBEB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B91C1C;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-festiveCream text-slate-800 font-sans antialiased flex flex-col min-h-screen overflow-x-hidden">
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-deepNavy text-white shadow-lg border-b-4 border-marigold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo / Title -->
+        <button onclick="navigateTo('home')" class="flex items-center space-x-3 text-left group focus:outline-none">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royalRed to-red-800 border-2 border-marigold flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <span class="text-2xl" aria-hidden="true">🥁</span>
+          </div>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wide text-marigold-light leading-tight">
+              Punjabi Dhol
+            </span>
+            <span class="block text-xs uppercase tracking-[0.2em] text-slate-300 font-medium">
+              Vadodara • Gujarat
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition">
+            Home
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition">
+            About Us
+          </button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition">
+            Services
+          </button>
+          <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition">
+            Gallery
+          </button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition">
+            Contact Us
+          </button>
+        </nav>
+
+        <!-- Desktop CTA Button -->
+        <div class="hidden md:flex items-center space-x-3">
+          <a href="tel:+917046179813" class="inline-flex items-center gap-2 bg-gradient-to-r from-marigold to-amber-500 hover:from-amber-400 hover:to-marigold text-deepNavy font-bold text-sm px-4 py-2.5 rounded-xl shadow-md transition transform hover:-translate-y-0.5">
+            <span>📞</span>
+            <span>+91 70461 79813</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-marigold-light hover:bg-deepNavy-light focus:outline-none" aria-label="Toggle menu">
+          <svg id="menu-icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-deepNavy-light border-t border-slate-700 px-4 pt-2 pb-5 space-y-2 shadow-xl">
+      <button onclick="navigateTo('home')" data-nav-mobile="home" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-base font-semibold transition">
+        Home
+      </button>
+      <button onclick="navigateTo('about')" data-nav-mobile="about" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-base font-semibold transition">
+        About Us
+      </button>
+      <button onclick="navigateTo('services')" data-nav-mobile="services" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-base font-semibold transition">
+        Services (16+)
+      </button>
+      <button onclick="navigateTo('gallery')" data-nav-mobile="gallery" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-base font-semibold transition">
+        Gallery
+      </button>
+      <button onclick="navigateTo('contact')" data-nav-mobile="contact" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-base font-semibold transition">
+        Contact Us
+      </button>
+      <a href="tel:+917046179813" class="mt-2 flex items-center justify-center gap-2 w-full bg-marigold text-deepNavy font-bold py-3 rounded-xl shadow">
+        <span>📞</span> Call +91 70461 79813
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT VIEWS ==================== -->
+  <main class="flex-grow">
+
+    <!-- ==================== 1. HOME PAGE VIEW ==================== -->
+    <section id="view-home" class="page-view">
+      <!-- Hero Section -->
+      <div class="relative bg-gradient-to-br from-deepNavy via-royalRed-dark to-royalRed text-white overflow-hidden">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-marigold/15 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <!-- Hero Text -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 bg-marigold/20 border border-marigold/50 text-marigold-light px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+                <span>✨</span> Vadodara's Trusted Wedding Entertainment Group
+              </div>
+              <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+                Vadodara's Most Energetic <span class="text-marigold-light">Punjabi Dhol</span> &amp; Wedding Entertainment Group
+              </h1>
+              <p class="text-base sm:text-lg text-amber-50/90 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                From thundering Punjabi Dhol &amp; energetic Bhangra beats to royal Rajasthani Langa, Kachi Ghodi, Maharashtrian Dhol Tasha, Nasik Dhol, and Dulhan Doli — we make every celebration unforgettable!
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <button onclick="navigateTo('contact')" class="px-8 py-4 rounded-xl bg-gradient-to-r from-marigold to-amber-400 hover:from-amber-300 hover:to-marigold text-deepNavy font-extrabold text-base shadow-xl transition transform hover:-translate-y-0.5">
+                  Book Now 🎉
+                </button>
+                <button onclick="navigateTo('services')" class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border-2 border-white/40 text-white font-bold text-base backdrop-blur-sm transition">
+                  Explore All 16 Services →
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Featured Card (Inspired by Visiting Card) -->
+            <div class="lg:col-span-5">
+              <div class="bg-deepNavy/90 border-2 border-marigold rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+                <div class="text-center mb-5">
+                  <div class="w-16 h-16 mx-auto rounded-full bg-royalRed border-2 border-marigold flex items-center justify-center text-3xl shadow-lg mb-3">
+                    🥁
+                  </div>
+                  <h2 class="font-serif text-2xl font-bold text-marigold-light">Complete Event Package</h2>
+                  <p class="text-xs text-slate-300 uppercase tracking-widest mt-1">Manjalpur, Vadodara</p>
+                </div>
+                <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-amber-50 mb-6">
+                  <li class="flex items-center gap-2"><span class="text-marigold">●</span> Punjabi Dhol</li>
+                  <li class="flex items-center gap-2"><span class="text-marigold">●</span> DJ Mix Dhol</li>
+                  <li class="flex items-center gap-2"><span class="text-marigold">●</span> Bhangra Group</li>
+                  <li class="flex items-center gap-2"><span class="text-marigold">●</span> Nasik Dhol</li>
+                  <li class="flex items-center gap-2"><span class="text-marigold">●</span> Kachi Ghodi</li>
+                  <li class="flex items-center gap-2"><span class="text-marigold">●</span> Safa &amp; Pagdi</li>
+                  <li class="flex items-center gap-2"><span class="text-marigold">●</span> Dulhan Doli</li>
+                  <li class="flex items-center gap-2"><span class="text-marigold">●</span> Tutari &amp; Shehnai</li>
+                </ul>
+                <div class="border-t border-slate-700 pt-4 text-center">
+                  <p class="text-xs text-slate-300 mb-1">Direct Booking &amp; Inquiry</p>
+                  <a href="tel:+917046179813" class="text-xl font-extrabold text-marigold-light hover:underline">
+                    +91 70461 79813
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="h-1.5 festive-border w-full"></div>
+      </div>
+
+      <!-- Quick Stats / Highlights -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="bg-white rounded-2xl p-6 text-center shadow-lg border-b-4 border-royalRed">
+            <div class="text-3xl sm:text-4xl font-extrabold text-royalRed">16+</div>
+            <div class="text-sm font-semibold text-slate-600 mt-1">Entertainment Services</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 text-center shadow-lg border-b-4 border-marigold">
+            <div class="text-3xl sm:text-4xl font-extrabold text-marigold">500+</div>
+            <div class="text-sm font-semibold text-slate-600 mt-1">Weddings &amp; Events</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 text-center shadow-lg border-b-4 border-deepNavy">
+            <div class="text-3xl sm:text-4xl font-extrabold text-deepNavy">100%</div>
+            <div class="text-sm font-semibold text-slate-600 mt-1">Experienced Artists</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 text-center shadow-lg border-b-4 border-royalRed">
+            <div class="text-3xl sm:text-4xl font-extrabold text-royalRed">All</div>
+            <div class="text-sm font-semibold text-slate-600 mt-1">Across Gujarat</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Services Preview Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-royalRed font-bold uppercase tracking-widest text-xs">Our Specialties</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepNavy mt-2">Featured Entertainment Services</h2>
+          <p class="text-slate-600 mt-3">Bringing authentic Punjabi, Rajasthani, and Maharashtrian folk energy straight to your venue.</p>
+        </div>
+
+        <div id="home-featured-services" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="text-center mt-12">
+          <button onclick="navigateTo('services')" class="inline-flex items-center gap-2 bg-royalRed hover:bg-royalRed-dark text-white font-bold px-8 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+            <span>View All 16 Services</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Why Choose Us Section -->
+      <div class="bg-deepNavy text-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-marigold font-bold uppercase tracking-widest text-xs">Why Choose Us</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Making Your Celebration Royal</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-deepNavy-light border border-slate-700 rounded-2xl p-6 text-center hover:border-marigold transition">
+              <div class="text-4xl mb-4">⏰</div>
+              <h3 class="font-bold text-lg text-marigold-light mb-2">Punctual &amp; Reliable</h3>
+              <p class="text-sm text-slate-300">We arrive early, dressed in vibrant traditional attire, ready to set the mood right on time.</p>
+            </div>
+            <div class="bg-deepNavy-light border border-slate-700 rounded-2xl p-6 text-center hover:border-marigold transition">
+              <div class="text-4xl mb-4">🔥</div>
+              <h3 class="font-bold text-lg text-marigold-light mb-2">Non-Stop Energy</h3>
+              <p class="text-sm text-slate-300">Our dhol players and bhangra artists keep the baraat and dance floor electric from start to finish.</p>
+            </div>
+            <div class="bg-deepNavy-light border border-slate-700 rounded-2xl p-6 text-center hover:border-marigold transition">
+              <div class="text-4xl mb-4">🎭</div>
+              <h3 class="font-bold text-lg text-marigold-light mb-2">One-Stop Solution</h3>
+              <p class="text-sm text-slate-300">16+ services under one roof — Dhol, DJ, Folk Groups, Safa, Doli, Mahendi &amp; Welcome Girls.</p>
+            </div>
+            <div class="bg-deepNavy-light border border-slate-700 rounded-2xl p-6 text-center hover:border-marigold transition">
+              <div class="text-4xl mb-4">💎</div>
+              <h3 class="font-bold text-lg text-marigold-light mb-2">Custom Packages</h3>
+              <p class="text-sm text-slate-300">Flexible pricing tailored for intimate family functions, grand royal weddings, and corporate events.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Call / WhatsApp Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="bg-gradient-to-r from-royalRed via-red-700 to-royalRed-dark rounded-3xl p-8 sm:p-12 text-white shadow-2xl border-2 border-marigold flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="text-center lg:text-left">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Planning a Wedding or Baraat in Vadodara?</h2>
+            <p class="text-amber-100 text-base">Book your dates early! Call or WhatsApp us for instant quotes and package details.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+            <a href="tel:+917046179813" class="px-7 py-3.5 rounded-xl bg-marigold hover:bg-amber-400 text-deepNavy font-extrabold text-center shadow-lg transition">
+              📞 +91 70461 79813
+            </a>
+            <a href="https://wa.me/917046179813?text=Hello%20Punjabi%20Dhol%20Vadodara%2C%20I%20would%20like%20to%20inquire%20about%20booking%20your%20services." target="_blank" rel="noopener" class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center shadow-lg transition">
+              💬 Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT US PAGE VIEW ==================== -->
+    <section id="view-about" class="page-view hidden">
+      <!-- Page Banner -->
+      <div class="bg-gradient-to-r from-deepNavy to-royalRed-dark text-white py-14 sm:py-16 border-b-4 border-marigold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-marigold font-bold uppercase tracking-widest text-xs">Our Story</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">About Punjabi Dhol Vadodara</h1>
+          <p class="text-amber-100 max-w-2xl mx-auto mt-3">
+            Bringing the vibrant rhythms of Punjab, Rajasthan, and Maharashtra to Vadodara and all across Gujarat.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Story Visual Card -->
+          <div class="relative">
+            <div class="bg-gradient-to-br from-royalRed to-deepNavy rounded-3xl p-8 sm:p-12 text-white shadow-2xl border-2 border-marigold">
+              <div class="text-6xl mb-6">🥁✨👑</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-marigold-light mb-4">
+                Heartbeat of Celebrations in Manjalpur, Vadodara
+              </h2>
+              <p class="text-amber-50/90 leading-relaxed mb-6">
+                Located at Shop no.14, Tulsivan Apartment, behind Akashwani, Marutidham Society, Manjalpur, Vadodara, we have built a reputation for delivering high-energy, authentic, and well-coordinated cultural entertainment for every occasion.
+              </p>
+              <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/20">
+                <div>
+                  <div class="text-2xl font-extrabold text-marigold-light">16+</div>
+                  <div class="text-xs text-slate-200 uppercase tracking-wider">Art Forms &amp; Services</div>
+                </div>
+    
