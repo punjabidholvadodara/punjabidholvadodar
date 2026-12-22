@@ -14,7 +14,6 @@
       --card: #121212;
       --card-2: #181818;
       --gold: #f5c518;
-      --gold-soft: #e5b80b;
       --white: #ffffff;
       --muted: #b5b5b5;
       --border: rgba(245, 197, 24, 0.22);
@@ -31,6 +30,8 @@
       line-height: 1.65;
       overflow-x: hidden;
     }
+
+    section[id] { scroll-margin-top: 76px; }
 
     header {
       position: sticky;
@@ -54,7 +55,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      cursor: pointer;
+      text-decoration: none;
     }
 
     .logo img {
@@ -65,45 +66,21 @@
       object-fit: cover;
     }
 
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .logo-text strong {
-      font-family: 'Playfair Display', serif;
-      color: var(--gold);
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
-    }
-
-    .logo-text span {
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-text strong { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.15rem; }
+    .logo-text span { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
 
     nav ul { list-style: none; display: flex; gap: 6px; }
-
-    nav button {
-      background: transparent;
-      border: 1px solid transparent;
+    nav a {
+      display: inline-block;
       color: var(--white);
-      font-family: 'Poppins', sans-serif;
+      text-decoration: none;
       font-size: 0.9rem;
       padding: 8px 15px;
       border-radius: 8px;
-      cursor: pointer;
       transition: 0.2s;
     }
-
-    nav button:hover, nav button.active {
-      color: #070707;
-      background: var(--gold);
-      font-weight: 600;
-    }
+    nav a:hover { color: #070707; background: var(--gold); font-weight: 600; }
 
     .menu-toggle {
       display: none;
@@ -117,16 +94,7 @@
       cursor: pointer;
     }
 
-    .page-section { display: none; animation: fadeIn 0.35s ease; }
-    .page-section.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .hero {
-      position: relative;
       min-height: 82vh;
       display: flex;
       align-items: center;
@@ -134,43 +102,17 @@
       text-align: center;
       padding: 80px 20px;
       background:
-        linear-gradient(180deg, rgba(7,7,7,0.72) 0%, rgba(7,7,7,0.92) 100%),
+        linear-gradient(180deg, rgba(7,7,7,0.72) 0%, rgba(7,7,7,0.94) 100%),
         url('IMG-20261222-WA0014.jpg') center/cover no-repeat;
     }
 
     .hero-inner { max-width: 760px; }
-
-    .hero-quote {
-      color: var(--gold);
-      font-style: italic;
-      font-size: 1.05rem;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.4rem, 6vw, 4.1rem);
-      line-height: 1.12;
-      color: var(--white);
-      margin-bottom: 16px;
-    }
-
+    .hero-quote { color: var(--gold); font-style: italic; font-size: 1.05rem; margin-bottom: 10px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 6vw, 4.1rem); line-height: 1.12; margin-bottom: 16px; }
     .hero h1 span { color: var(--gold); }
+    .hero p { color: #dcdcdc; font-size: 1.02rem; max-width: 640px; margin: 0 auto 28px; }
 
-    .hero p {
-      color: #dcdcdc;
-      font-size: 1.02rem;
-      max-width: 640px;
-      margin: 0 auto 28px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -184,9 +126,8 @@
       cursor: pointer;
       transition: 0.2s;
     }
-
     .btn-gold { background: var(--gold); color: #070707; }
-    .btn-dark { background: rgba(18,18,18,0.85); color: var(--white); border-color: rgba(255,255,255,0.28); }
+    .btn-dark { background: rgba(18,18,18,0.9); color: var(--white); border-color: rgba(255,255,255,0.28); }
     .btn-wa { background: #25d366; color: #fff; border-color: #25d366; }
     .btn:hover { transform: translateY(-2px); }
 
@@ -210,11 +151,10 @@
       padding: 22px 16px;
       text-align: center;
     }
-
     .stat-box strong { display: block; font-size: 1.9rem; color: var(--gold); }
     .stat-box span { font-size: 0.78rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
 
-    .sec-head { text-align: center; margin-bottom: 38px; }
+    .sec-head { text-align: center; margin-bottom: 36px; }
     .sec-head .tag {
       display: inline-block;
       border: 1px solid var(--border);
@@ -226,21 +166,14 @@
       text-transform: uppercase;
       margin-bottom: 10px;
     }
+    .sec-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); max-width: 660px; margin: 0 auto; }
 
-    .sec-head h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      margin-bottom: 10px;
-    }
+    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .about-photo { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+    .about-photo img { width: 100%; display: block; object-fit: cover; }
 
-    .sec-head p { color: var(--muted); max-width: 650px; margin: 0 auto; }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
-    }
-
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
     .dark-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -248,8 +181,7 @@
       padding: 24px;
       transition: 0.25s;
     }
-
-    .dark-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .dark-card:hover { border-color: var(--gold); transform: translateY(-3px); }
 
     .icon-badge {
       width: 46px;
@@ -263,8 +195,7 @@
       font-size: 1.25rem;
       margin-bottom: 14px;
     }
-
-    .dark-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--white); }
+    .dark-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
     .dark-card p { color: var(--muted); font-size: 0.9rem; }
 
     .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
@@ -277,7 +208,7 @@
       border-radius: 6px;
     }
 
-    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
     .filter-btn {
       background: var(--card);
       color: var(--white);
@@ -288,10 +219,6 @@
       font-size: 0.88rem;
     }
     .filter-btn.active, .filter-btn:hover { background: var(--gold); color: #070707; font-weight: 600; }
-
-    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-    .about-photo { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
-    .about-photo img { width: 100%; display: block; object-fit: cover; }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
     .g-item {
@@ -314,7 +241,7 @@
       font-weight: 600;
     }
 
-    .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-top: 28px; }
     .v-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
     .v-card video { width: 100%; height: 230px; object-fit: cover; background: #000; display: block; }
     .v-cap { padding: 12px 15px; font-size: 0.9rem; color: var(--gold); font-weight: 600; }
@@ -357,9 +284,8 @@
       background: #050505;
       border-top: 1px solid var(--border);
       padding: 52px 20px 24px;
-      margin-top: 40px;
+      margin-top: 20px;
     }
-
     .footer-grid {
       max-width: 1180px;
       margin: 0 auto;
@@ -367,11 +293,9 @@
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 28px;
     }
-
     footer h4 { color: var(--gold); font-size: 0.85rem; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px; }
-    footer p, footer a, footer button.f-link { color: var(--muted); font-size: 0.9rem; text-decoration: none; background: none; border: none; font-family: inherit; cursor: pointer; display: block; margin-bottom: 8px; text-align: left; }
-    footer a:hover, footer button.f-link:hover { color: var(--gold); }
-
+    footer p, footer a { color: var(--muted); font-size: 0.9rem; text-decoration: none; display: block; margin-bottom: 8px; }
+    footer a:hover { color: var(--gold); }
     .copy {
       max-width: 1180px;
       margin: 28px auto 0;
@@ -391,7 +315,6 @@
       flex-direction: column;
       gap: 10px;
     }
-
     .float-btn {
       width: 52px;
       height: 52px;
@@ -404,7 +327,6 @@
       text-decoration: none;
       box-shadow: 0 8px 20px rgba(0,0,0,0.45);
     }
-
     .float-call { background: #16a34a; }
     .float-wa { background: #25d366; }
 
@@ -437,7 +359,7 @@
         border-bottom: 1px solid var(--border);
       }
       nav ul.open { display: flex; }
-      nav button { width: 100%; text-align: left; }
+      nav a { width: 100%; }
     }
   </style>
 </head>
@@ -445,36 +367,36 @@
 
   <header>
     <div class="nav-container">
-      <div class="logo" onclick="showPage('home')">
+      <a class="logo" href="#home">
         <img src="file_0000000037ac8211b41509caa5da699d.png" alt="Punjabi Dhol Vadodara Logo" />
         <div class="logo-text">
           <strong>PUNJABI DHOL</strong>
           <span>Vadodara</span>
         </div>
-      </div>
+      </a>
       <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
       <nav>
         <ul id="navMenu">
-          <li><button class="active" data-page="home" onclick="showPage('home')">Home</button></li>
-          <li><button data-page="about" onclick="showPage('about')">About Us</button></li>
-          <li><button data-page="services" onclick="showPage('services')">Services</button></li>
-          <li><button data-page="gallery" onclick="showPage('gallery')">Gallery</button></li>
-          <li><button data-page="contact" onclick="showPage('contact')">Contact Us</button></li>
+          <li><a href="#home" onclick="closeMenu()">Home</a></li>
+          <li><a href="#about" onclick="closeMenu()">About Us</a></li>
+          <li><a href="#services" onclick="closeMenu()">Services</a></li>
+          <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+          <li><a href="#contact" onclick="closeMenu()">Contact Us</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <!-- HOME -->
-  <section id="home" class="page-section active">
+  <section id="home">
     <div class="hero">
       <div class="hero-inner">
         <div class="hero-quote">"Our Beats Will Make You Dance"</div>
         <h1>Punjabi Dhol <span>Vadodara</span></h1>
         <p>Premium Dhol, Bhangra, Rajasthani Folk Artists, DJ Mix Dhol, Nasik Dhol &amp; traditional wedding entertainment for baraats, sangeet, receptions &amp; celebrations in Vadodara.</p>
         <div class="btn-row">
-          <button class="btn btn-gold" onclick="showPage('contact')"><i class="fa-solid fa-calendar-check"></i> Book Your Event</button>
-          <button class="btn btn-dark" onclick="showPage('gallery')"><i class="fa-solid fa-play"></i> Watch Performance</button>
+          <a class="btn btn-gold" href="#contact"><i class="fa-solid fa-calendar-check"></i> Book Your Event</a>
+          <a class="btn btn-dark" href="#gallery"><i class="fa-solid fa-play"></i> Watch Performance</a>
           <a class="btn btn-wa" href="https://wa.me/917046179813?text=Hello%20Punjabi%20Dhol%20Vadodara%2C%20I%20want%20to%20book%20your%20services." target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
         </div>
       </div>
@@ -486,79 +408,10 @@
       <div class="stat-box"><strong>1000+</strong><span>Events Done</span></div>
       <div class="stat-box"><strong>10+</strong><span>Years Experience</span></div>
     </div>
-
-    <div class="container">
-      <div class="sec-head">
-        <span class="tag">What We Offer</span>
-        <h2>Signature Event Categories</h2>
-        <p>From royal baraat entries to sangeet nights and hospitality, every detail is handled by experienced artists.</p>
-      </div>
-
-      <div class="cards-grid">
-        <div class="dark-card">
-          <div class="icon-badge"><i class="fa-solid fa-drum"></i></div>
-          <h3>Dhol &amp; Baraat Beats</h3>
-          <p>High-voltage live rhythm that lifts groom entry, baraat procession, and dance floors.</p>
-          <div class="pill-row">
-            <span class="pill">Punjabi Dhol</span>
-            <span class="pill">DJ Mix Dhol</span>
-            <span class="pill">Nasik Dhol</span>
-            <span class="pill">Dhol Tasha</span>
-          </div>
-          <button class="btn btn-dark" onclick="showPage('services')">Explore Services →</button>
-        </div>
-
-        <div class="dark-card">
-          <div class="icon-badge"><i class="fa-solid fa-crown"></i></div>
-          <h3>Folk &amp; Stage Acts</h3>
-          <p>Authentic cultural performances for weddings, receptions, and festive gatherings.</p>
-          <div class="pill-row">
-            <span class="pill">Bhangra Group</span>
-            <span class="pill">Langa Group</span>
-            <span class="pill">Kachi Ghodi</span>
-            <span class="pill">Puppet Show</span>
-          </div>
-          <button class="btn btn-dark" onclick="showPage('services')">Explore Services →</button>
-        </div>
-
-        <div class="dark-card">
-          <div class="icon-badge"><i class="fa-solid fa-sparkles"></i></div>
-          <h3>Hospitality &amp; Art</h3>
-          <p>Complete guest welcome and artist counters to make celebrations memorable.</p>
-          <div class="pill-row">
-            <span class="pill">Safa &amp; Pagdi</span>
-            <span class="pill">Dulhan Doli</span>
-            <span class="pill">Welcome Girls</span>
-            <span class="pill">Mahendi &amp; Tattoo</span>
-          </div>
-          <button class="btn btn-dark" onclick="showPage('contact')">Get Quote →</button>
-        </div>
-      </div>
-
-      <div class="sec-head" style="margin-top: 68px;">
-        <span class="tag">FAQ</span>
-        <h2>Common Booking Questions</h2>
-      </div>
-
-      <div class="faq-list">
-        <div class="faq-item open">
-          <button class="faq-q" onclick="toggleFaq(this)">Do you perform outside Manjalpur across Vadodara &amp; Gujarat? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-a">Yes, we serve all areas of Vadodara and travel for destination weddings across Gujarat on request.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">Can your dhol players coordinate with DJ and live singers? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-a">Yes, our DJ Mix Dhol and Punjabi Dhol &amp; Singer teams sync smoothly with event sound setups.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">How do I book quickly? <i class="fa-solid fa-chevron-down"></i></button>
-          <div class="faq-a">Call or WhatsApp directly on +91 70461 79813 with your event date, venue, and required services.</div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ABOUT US -->
-  <section id="about" class="page-section">
+  <section id="about">
     <div class="container">
       <div class="sec-head">
         <span class="tag">About Us</span>
@@ -573,9 +426,12 @@
           <h3>Punjabi Dhol Vadodara</h3>
           <p style="margin-bottom:12px;">We bring energetic beats, traditional attire, punctual arrival, and complete wedding hospitality under one roof.</p>
           <div class="pill-row">
-            <span class="pill">16+ Services</span>
-            <span class="pill">Punjabi &amp; Folk</span>
-            <span class="pill">24/7 Support</span>
+            <span class="pill">Punjabi Dhol</span>
+            <span class="pill">DJ Mix Dhol</span>
+            <span class="pill">Nasik Dhol</span>
+            <span class="pill">Bhangra Group</span>
+            <span class="pill">Safa &amp; Pagdi</span>
+            <span class="pill">Dulhan Doli</span>
           </div>
           <div class="btn-row" style="justify-content:flex-start;">
             <a class="btn btn-gold" href="tel:+917046179813"><i class="fa-solid fa-phone"></i> Call +91 70461 79813</a>
@@ -587,12 +443,12 @@
   </section>
 
   <!-- SERVICES -->
-  <section id="services" class="page-section">
+  <section id="services">
     <div class="container">
       <div class="sec-head">
         <span class="tag">Our Services</span>
         <h2>All 16 Event &amp; Entertainment Services</h2>
-        <p>Filter by category or tap any service to inquire on WhatsApp.</p>
+        <p>Scroll through all services or filter by category.</p>
       </div>
       <div class="filter-bar">
         <button class="filter-btn active" onclick="filterServices('all', this)">All (16)</button>
@@ -605,13 +461,13 @@
     </div>
   </section>
 
-  <!-- GALLERY -->
-  <section id="gallery" class="page-section">
+  <!-- GALLERY & VIDEOS -->
+  <section id="gallery">
     <div class="container">
       <div class="sec-head">
         <span class="tag">Gallery</span>
         <h2>Photos &amp; Live Videos</h2>
-        <p>Tap any photo for full view or play our live event videos.</p>
+        <p>Tap any photo for full view, and scroll down to play live videos.</p>
       </div>
 
       <div class="gallery-grid">
@@ -621,10 +477,6 @@
         <div class="g-item" onclick="openLightbox('IMG-20261222-WA0017.jpg')"><img src="IMG-20261222-WA0017.jpg" alt="Photo 4" /><div class="g-cap">Event Photo 4</div></div>
         <div class="g-item" onclick="openLightbox('IMG-20261222-WA0017(1).jpg')"><img src="IMG-20261222-WA0017(1).jpg" alt="Photo 5" /><div class="g-cap">Event Photo 5</div></div>
         <div class="g-item" onclick="openLightbox('IMG-20261222-WA0021.jpg')"><img src="IMG-20261222-WA0021.jpg" alt="Photo 6" /><div class="g-cap">Event Photo 6</div></div>
-      </div>
-
-      <div class="sec-head" style="margin-top: 56px;">
-        <h2>Live Performance Videos</h2>
       </div>
 
       <div class="videos-grid">
@@ -638,8 +490,32 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="page-section">
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2>Common Booking Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">Do you perform outside Manjalpur across Vadodara &amp; Gujarat? <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-a">Yes, we cover all areas of Vadodara and travel for weddings across Gujarat on request.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can your dhol players coordinate with DJ and live singers? <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-a">Yes, our DJ Mix Dhol and Punjabi Dhol &amp; Singer teams sync smoothly with event sound setups.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How do I book quickly? <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-a">Call or WhatsApp directly on +91 70461 79813 with your event date, venue, and services.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US -->
+  <section id="contact">
     <div class="container">
       <div class="sec-head">
         <span class="tag">Contact Us</span>
@@ -664,10 +540,7 @@
             <div class="form-group"><label>Your Name *</label><input type="text" id="custName" required /></div>
             <div class="form-group"><label>Phone Number *</label><input type="tel" id="custPhone" required /></div>
             <div class="form-group"><label>Event Date *</label><input type="date" id="eventDate" required /></div>
-            <div class="form-group">
-              <label>Service *</label>
-              <select id="serviceSelect"></select>
-            </div>
+            <div class="form-group"><label>Service *</label><select id="serviceSelect"></select></div>
             <div class="form-group"><label>Venue / Details</label><textarea id="eventMsg" rows="3"></textarea></div>
             <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
           </form>
@@ -683,23 +556,23 @@
   <footer>
     <div class="footer-grid">
       <div>
-        <div class="logo" onclick="showPage('home')" style="margin-bottom:12px;">
+        <a class="logo" href="#home" style="margin-bottom:12px;">
           <img src="file_0000000037ac8211b41509caa5da699d.png" alt="Logo" />
           <div class="logo-text"><strong>PUNJABI DHOL</strong><span>Vadodara</span></div>
-        </div>
+        </a>
         <p>Authentic Punjabi Dhol, Bhangra, Folk Artists &amp; wedding entertainment in Vadodara.</p>
       </div>
       <div>
         <h4>Quick Links</h4>
-        <button class="f-link" onclick="showPage('home')">Home</button>
-        <button class="f-link" onclick="showPage('about')">About Us</button>
-        <button class="f-link" onclick="showPage('services')">Services</button>
-        <button class="f-link" onclick="showPage('gallery')">Gallery</button>
-        <button class="f-link" onclick="showPage('contact')">Contact Us</button>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact Us</a>
       </div>
       <div>
         <h4>Contact Us</h4>
-        <p><a href="tel:+917046179813">+91 70461 79813</a></p>
+        <a href="tel:+917046179813">+91 70461 79813</a>
         <p>Shop no.14, Tulsivan Apartment, behind Akashwani, Marutidham Society, Manjalpur, Vadodara, Gujarat 390001</p>
       </div>
     </div>
@@ -758,15 +631,8 @@
       renderServices(cat);
     }
 
-    function showPage(pageId) {
-      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
-      document.getElementById(pageId).classList.add("active");
-      document.querySelectorAll("nav button").forEach(btn => btn.classList.toggle("active", btn.dataset.page === pageId));
-      document.getElementById("navMenu").classList.remove("open");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
     function toggleMenu() { document.getElementById("navMenu").classList.toggle("open"); }
+    function closeMenu() { document.getElementById("navMenu").classList.remove("open"); }
     function toggleFaq(btn) { btn.parentElement.classList.toggle("open"); }
     function openLightbox(src) { document.getElementById("lightboxImg").src = src; document.getElementById("lightbox").classList.add("open"); }
     function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
